@@ -18,9 +18,13 @@ DB = dict(
 )
 
 
+# [NAUKA] Przycina H3 do powiatu, a następnie liczy powierzchnie, długości lub liczby obiektów BDOT w komórkach.
+# Ważne wywołania w tym bloku: psycopg2.connect, conn.close, print, conn.cursor, cur.execute.
 def main():
     conn = psycopg2.connect(**DB)
+    # [NAUKA] Każda instrukcja SQL jest zatwierdzana osobno; błąd późniejszego kroku nie cofa wcześniejszych.
     conn.autocommit = True
+    # [NAUKA] Kursor wysyła SQL i odbiera wynik; blok with zamyka kursor po zakończeniu.
     with conn.cursor() as cur:
         cur.execute("SELECT table_name, geometry_kind FROM bdot._import_manifest ORDER BY table_name")
         layers = cur.fetchall()
@@ -32,6 +36,7 @@ def main():
         aggregate = f"agg_h3_r{resolution}"
         print(f"Przygotowuje grid.{aggregate}", flush=True)
 
+        # [NAUKA] Kursor wysyła SQL i odbiera wynik; blok with zamyka kursor po zakończeniu.
         with conn.cursor() as cur:
             # Rebuild only the derived aggregate table; keep source grids and BDOT layers.
             cur.execute(sql.SQL("DROP TABLE IF EXISTS grid.{}").format(sql.Identifier(aggregate)))
@@ -89,6 +94,7 @@ def main():
                 raise RuntimeError("Za dluga nazwa kolumny: " + column)
             print(f"  {table} -> {column}", flush=True)
 
+            # [NAUKA] Kursor wysyła SQL i odbiera wynik; blok with zamyka kursor po zakończeniu.
             with conn.cursor() as cur:
                 cur.execute(
                     sql.SQL("ALTER TABLE grid.{} ADD COLUMN {} {} NOT NULL DEFAULT 0").format(
@@ -115,16 +121,19 @@ def main():
                     )
                 )
 
+        # [NAUKA] Kursor wysyła SQL i odbiera wynik; blok with zamyka kursor po zakończeniu.
         with conn.cursor() as cur:
             cur.execute(sql.SQL("SELECT COUNT(*) FROM grid.{}").format(sql.Identifier(aggregate)))
             count = cur.fetchone()[0]
             cur.execute(sql.SQL("ANALYZE grid.{}").format(sql.Identifier(aggregate)))
             print(f"ZAKONCZONO: grid.{aggregate} / {count} heksagonow (EPSG:3857)", flush=True)
 
+    # [NAUKA] Zwolnienie połączenia z bazą. Niezatwierdzona transakcja nie zostaje utrwalona.
     conn.close()
     print("GOTOWE: agregacja H3; geometrie 3857, pomiary metryczne 2180.", flush=True)
 
 
+# [NAUKA] Kod uruchomi się tutaj tylko przy bezpośrednim wykonaniu pliku, nie przy jego zwykłym imporcie.
 if __name__ == "__main__":
     try:
         main()

@@ -1,0 +1,6 @@
+Pillow>=10.0
+psycopg2-binary>=2.9
+reportlab>=4.0
+
+pyshp>=3.0,<4
+pyproj>=3.7,<4

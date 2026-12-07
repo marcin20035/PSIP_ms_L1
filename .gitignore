@@ -6,3 +6,5 @@
 __pycache__/
 *.pyc
 data/bdot10k/
+
+data/tkinter_view.json

@@ -19,6 +19,9 @@ BDOT_URL = (
 UA = 'Mozilla/5.0 (compatible; PSIP-education/1.0)'
 
 
+# [NAUKA] Sprawdza ścieżki i rozmiary elementów ZIP przed wypakowaniem; zapobiega zapisowi poza katalogiem docelowym.
+# Wejście: path, target.
+# Ważne wywołania w tym bloku: target.resolve, zipfile.ZipFile, archive.infolist, archive.extractall, (target / member.filename).resolve.
 def safely_extract_zip(path, target):
     target = target.resolve()
     with zipfile.ZipFile(path) as archive:
@@ -31,6 +34,9 @@ def safely_extract_zip(path, target):
         archive.extractall(target)
 
 
+# [NAUKA] Pobiera ZIP z dozwolonego hosta GUGiK do pliku tymczasowego, sprawdza format i dopiero potem nadaje nazwę docelową.
+# Wejście: url, filepath.
+# Ważne wywołania w tym bloku: (urlparse(url).hostname or '').lower, print, Request, filepath.with_suffix, ValueError.
 def download(url, filepath):
     # This script downloads only from the official GUGiK open data host.
     hostname = (urlparse(url).hostname or '').lower()
@@ -50,6 +56,8 @@ def download(url, filepath):
     print('Pobrano:', filepath, 'bajtow:', filepath.stat().st_size, flush=True)
 
 
+# [NAUKA] Obsługuje argumenty uruchomienia, pobranie lub użycie istniejącego ZIP i wyszukanie wypakowanych GPKG.
+# Ważne wywołania w tym bloku: argparse.ArgumentParser, parser.add_argument, parser.parse_args, Path, output.mkdir.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', default='/data/bdot10k', help='Katalog wyjsciowy')
@@ -74,6 +82,7 @@ def main():
     print('Przygotowano dane BDOT10K do importu.', flush=True)
 
 
+# [NAUKA] Kod uruchomi się tutaj tylko przy bezpośrednim wykonaniu pliku, nie przy jego zwykłym imporcie.
 if __name__ == '__main__':
     try:
         main()

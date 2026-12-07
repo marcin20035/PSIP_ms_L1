@@ -11,7 +11,10 @@ OUTPUT = Path("/tmp/h3_grids")
 RESOLUTIONS = (7, 8, 9)
 
 
+# [NAUKA] Wczytuje granicę powiatu z SHP, przelicza ją do WGS84 (EPSG:4326), scala poligony i sprawdza poprawność geometrii.
+# Ważne wywołania w tym bloku: ogr.UseExceptions, ogr.Open, dataset.GetLayer, layer.GetSpatialRef, source_crs.Clone.
 def read_boundary():
+    # [NAUKA] OGR będzie zgłaszać wyjątki Python zamiast tylko zwracać kod błędu.
     ogr.UseExceptions()
     dataset = ogr.Open(str(SOURCE))
 
@@ -25,6 +28,7 @@ def read_boundary():
         raise RuntimeError("Brak ukladu wspolrzednych pliku.")
 
     source_crs = source_crs.Clone()
+    # [NAUKA] Wymuszamy kolejność osi używaną w GIS, żeby nie zamienić długości z szerokością.
     source_crs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
 
     target_crs = osr.SpatialReference()
@@ -40,12 +44,14 @@ def read_boundary():
             continue
 
         geometry = geometry.Clone()
+        # [NAUKA] Zmiana współrzędnych geometrii do docelowego układu; modyfikuje ten obiekt.
         geometry.Transform(transform)
         polygons.append(shape(json.loads(geometry.ExportToJson())))
 
     if not polygons:
         raise RuntimeError("Plik nie zawiera geometrii.")
 
+    # [NAUKA] Scalamy wszystkie części granicy; nie zakładamy, że powiat jest pojedynczym obiektem w SHP.
     boundary = unary_union(polygons)
 
     if not boundary.is_valid:
@@ -57,6 +63,9 @@ def read_boundary():
     return boundary
 
 
+# [NAUKA] Tworzy komórki H3 przecinające granicę powiatu dla podanej rozdzielczości. Zwraca GeoJSON; na tym etapie pełne heksagony mogą wystawać poza granicę.
+# Wejście: boundary, resolution.
+# Ważne wywołania w tym bloku: h3.geo_to_h3shape, h3.h3shape_to_cells_experimental, sorted, mapping, Polygon.
 def generate_grid(boundary, resolution):
     h3_shape = h3.geo_to_h3shape(mapping(boundary))
     cells = h3.h3shape_to_cells_experimental(
@@ -87,6 +96,8 @@ def generate_grid(boundary, resolution):
     }
 
 
+# [NAUKA] Steruje odczytem granicy oraz generowaniem plików GeoJSON dla R7, R8 i R9.
+# Ważne wywołania w tym bloku: read_boundary, OUTPUT.mkdir, generate_grid, destination.write_text, print.
 def main():
     boundary = read_boundary()
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -107,5 +118,6 @@ def main():
         )
 
 
+# [NAUKA] Kod uruchomi się tutaj tylko przy bezpośrednim wykonaniu pliku, nie przy jego zwykłym imporcie.
 if __name__ == "__main__":
     main()

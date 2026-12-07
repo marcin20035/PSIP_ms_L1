@@ -1,3 +1,4 @@
+# [NAUKA] Workflow po pushu na trzy gałęzie uruchamia bazę na self-hosted runnerze. Ładuje tylko brakujące siatki H3; nie przelicza automatycznie całego IOP.
 name: Start Remote Database
 
 on:

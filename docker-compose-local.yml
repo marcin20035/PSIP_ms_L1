@@ -1,3 +1,4 @@
+# [NAUKA] Compose opisuje usługi lokalne. services to procesy w kontenerach, volumes utrwalają pliki, ports mapuje port hosta na port kontenera.
 services:
   postgis:
     build:

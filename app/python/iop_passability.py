@@ -25,12 +25,17 @@ EXPECTED_COUNTS = {7: 302, 8: 1885, 9: 12460}
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
+# [NAUKA] Sprawdza nazwę identyfikatora SQL i otacza ją cudzysłowami; nie służy do wstawiania wartości danych.
+# Wejście: name.
+# Ważne wywołania w tym bloku: NAME_RE.fullmatch, ValueError.
 def ident(name):
     if not NAME_RE.fullmatch(name):
         raise ValueError(f"Niebezpieczna lub niepoprawna nazwa SQL: {name!r}")
     return '"' + name + '"'
 
 
+# [NAUKA] Czyta 64 kryteria z JSON, sprawdza zakresy IVRF i priorytetów oraz oblicza wagi efektywne.
+# Ważne wywołania w tym bloku: json.loads, set, len, sum, CONFIG_PATH.read_text.
 def read_config():
     data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     rows = data["rows"]
@@ -64,6 +69,8 @@ def read_config():
     return rows, n
 
 
+# [NAUKA] Zwraca parametry połączenia z bazy zmiennych środowiskowych; domyślne wartości są zapisane w kodzie.
+# Ważne wywołania w tym bloku: dict, os.environ.get.
 def db_settings():
     return dict(host=os.environ.get("PGHOST", "postgis"),
                 port=os.environ.get("PGPORT", "5432"),
@@ -73,8 +80,12 @@ def db_settings():
                 connect_timeout=10)
 
 
+# [NAUKA] Sprawdza zgodność źródeł, kolumn, liczby komórek i SRID przed obliczeniami; sama zgodność danych nie identyfikuje fizycznie środowiska.
+# Wejście: conn, rows.
+# Ważne wywołania w tym bloku: print, conn.cursor, cur.execute, cur.fetchone, EXPECTED_COUNTS.items.
 def connection_preflight(conn, rows):
     """Weryfikacja 64 źródeł, portu, rozmiarów, CRS i schematu BEZ zmian."""
+    # [NAUKA] Kursor wysyła SQL i odbiera wynik; blok with zamyka kursor po zakończeniu.
     with conn.cursor() as cur:
         cur.execute("SELECT current_database(), current_user")
         db, user = cur.fetchone()
@@ -119,6 +130,9 @@ def connection_preflight(conn, rows):
     print("KONTROLA OK: 64 klasy i 3 kompletne agregacje env-test.", flush=True)
 
 
+# [NAUKA] Buduje tekst SQL dla v1: normalizuje metryki maksimum, liczy sumę ważoną i rozciąga końcowy wynik do zakresu [-1,1]. Nie wykonuje jeszcze zapytania.
+# Wejście: res, rows, n.
+# Ważne wywołania w tym bloku: ident, ',\n         '.join, ',\n        '.join, normalized.append, ' + '.join.
 def make_create_sql(res, rows, n):
     source = ident(f"agg_h3_r{res}")
     output = ident(f"iop_r{res}")
@@ -161,7 +175,11 @@ SELECT s.*,
 FROM scored s"""
 
 
+# [NAUKA] Zapisuje wagi i wyniki IOP v1 dla trzech siatek. Zatwierdza transakcję dopiero po kontrolach wyników.
+# Wejście: conn, rows, n.
+# Ważne wywołania w tym bloku: conn.commit, print, conn.cursor, cur.execute, cur.executemany.
 def apply(conn, rows, n):
+    # [NAUKA] Kursor wysyła SQL i odbiera wynik; blok with zamyka kursor po zakończeniu.
     with conn.cursor() as cur:
         # Transakcja obejmuje wszystkie 3 wyniki. W razie wyjątku rollback
         # przywróci poprzednie tabele wyjściowe.
@@ -180,6 +198,7 @@ def apply(conn, rows, n):
             CONSTRAINT c_priority CHECK (priority >= 0),
             CONSTRAINT c_weight CHECK (weight >= 0)
         )""")
+        # [NAUKA] Wstawia wiele zestawów wartości według jednego parametryzowanego zapytania.
         cur.executemany(
             "INSERT INTO grid.iop_weights "
             "(layer,metric_column,name_pl,geom_kind,ivrf,priority,weight,source,reason) "
@@ -209,10 +228,13 @@ def apply(conn, rows, n):
                   f"[{raw_min:.6f}, {raw_max:.6f}], skala mapy "
                   f"[{io_min:.6f}, {io_max:.6f}]", flush=True)
             cur.execute(f"ANALYZE grid.{ident(tab)}")
+    # [NAUKA] Zatwierdzenie dotychczasowych zmian transakcji w bazie.
     conn.commit()
     print("SUKCES: 3 tabele IOP + 64 wagi zapisano TYLKO w env-test.", flush=True)
 
 
+# [NAUKA] Rozróżnia kontrolę --dry-run od zapisu --apply, kontroluje warunki i cofa transakcję po błędzie.
+# Ważne wywołania w tym bloku: argparse.ArgumentParser, parser.add_mutually_exclusive_group, flag.add_argument, parser.parse_args, read_config.
 def main():
     parser = argparse.ArgumentParser(description="IOP H3 BDOT10K, tylko env-test")
     flag = parser.add_mutually_exclusive_group(required=True)
@@ -230,6 +252,7 @@ def main():
     try:
         connection_preflight(conn, rows)
         if args.dry_run:
+            # [NAUKA] Wycofanie niezakończonej transakcji po błędzie lub kontroli tylko do odczytu.
             conn.rollback()  # wyłącznie odczyt, nawet bez transakcyjnego śladu
             print("DRY-RUN OK: żadna tabela nie została zmieniona.")
             return
@@ -237,12 +260,15 @@ def main():
         # transakcji i kończy się COMMIT tylko po pozytywnej kontroli wszystkich R.
         apply(conn, rows, n)
     except Exception:
+        # [NAUKA] Wycofanie niezakończonej transakcji po błędzie lub kontroli tylko do odczytu.
         conn.rollback()
         raise
     finally:
+        # [NAUKA] Zwolnienie połączenia z bazą. Niezatwierdzona transakcja nie zostaje utrwalona.
         conn.close()
 
 
+# [NAUKA] Kod uruchomi się tutaj tylko przy bezpośrednim wykonaniu pliku, nie przy jego zwykłym imporcie.
 if __name__ == "__main__":
     try:
         main()

@@ -1,3 +1,4 @@
+# [NAUKA] Compose uruchamia PostGIS i opcjonalny loader Python. Port hosta i dane logowania bierze ze zmiennych; wolumen ma osobną nazwę dla środowiska.
 services:
   postgis:
     build:

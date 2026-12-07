@@ -1,3 +1,4 @@
+# [NAUKA] Przepis na środowisko Pythona i bibliotek GIS, nie kod obliczeń IOP.
 FROM debian:bookworm-slim
 
 RUN apt-get update \

@@ -24,6 +24,9 @@ assert math.isclose(sum(0.0 * r['ivrf'] * r['effective_weight'] for r in rows)/n
 maximum_raw = sum(r['ivrf'] * r['effective_weight'] for r in rows)/n
 assert -1.0 <= maximum_raw <= 1.0
 # Zmiana dróg zwiększa wynik, zmiana lasów zmniejsza wynik.
+# [NAUKA] Funkcja score grupuje poniższy etap programu; jej parametry dostarczają dane i ustawienia tej operacji.
+# Wejście: features.
+# Ważne wywołania w tym bloku: sum, float, features.get.
 def score(features):
     return sum(float(features.get(r['layer'], 0)) * r['ivrf'] * r['effective_weight'] for r in rows) / n
 assert score({'ot_skdr_l': 1}) > score({})

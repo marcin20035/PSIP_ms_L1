@@ -20,6 +20,7 @@ rows = json.loads((ROOT/'app/python/iop_weights.json').read_text(encoding='utf-8
 assert len(rows)==64
 # Order is explicit spatial precedence. Every square metre contributes ONCE.
 # Scenario coefficients, not probabilities or validated vehicle performance.
+# [NAUKA] Kolejność ma znaczenie: wcześniejsza grupa zajmuje powierzchnię przed kolejną. To współczynniki scenariuszowe.
 groups = [
  ('hard',-1.0,['ot_bubd_a','ot_ptwp_a','ot_buzt_a']),
  ('wet',-.9,['ot_oimk_a','ot_oisz_a']),
@@ -33,14 +34,20 @@ groups = [
  ('grass',.25,['ot_pttr_a']),
  ('unused',.2,['ot_ptgn_a']),
  ('other_open',.15,['ot_ptnz_a'])]
+# [NAUKA] Słownik pozwala szybko przypisać klasie BDOT rolę i współczynnik bez przeglądania całej listy grup.
 active = {t:(name,val) for name,val,tables in groups for t in tables}
 barriers = ['ot_biub_l','ot_buhd_l','ot_buuo_l','ot_buzm_l','ot_sktr_l','ot_swkn_l','ot_swrm_l','ot_swrs_l']
 
+# [NAUKA] W skrypcie obliczeniowym wykonuje SELECT i zapisuje nagłówki oraz wyniki do CSV.
+# Wejście: name, sql.
+# Ważne wywołania w tym bloku: cur.execute, (OUT / name).open, csv.writer, w.writerow, w.writerows.
 def export(name, sql):
     cur.execute(sql)
     with (OUT/name).open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f,delimiter=';'); w.writerow([d.name for d in cur.description]); w.writerows(cur.fetchall())
 
+# [NAUKA] Wylicza liczbę wierszy i kontrolny skrót wartości v1, aby sprawdzić, czy obliczenia v2 ich nie zmieniły.
+# Ważne wywołania w tym bloku: cur.execute, cur.fetchone.
 def fingerprints():
     result={}
     for r in (7,8,9):
@@ -48,6 +55,7 @@ def fingerprints():
         result[r]=cur.fetchone()
     return result
 
+# [NAUKA] Zapamiętujemy stan wyników v1, aby później wykryć niezamierzoną zmianę.
 before=fingerprints()
 (OUT/'v1_before.json').write_text(json.dumps(before),encoding='utf-8')
 audit=[]
@@ -74,10 +82,12 @@ with (OUT/'IOP_V2_ANALIZA_64.csv').open('w',encoding='utf-8-sig',newline='') as 
     w=csv.writer(f,delimiter=';'); w.writerow(['layer','name_v1','ivrf_v1','priority_v1','role_v2','coefficient_v2','objects','reason','observed_types']); w.writerows(audit)
 print('Audyt 64 klas gotowy',flush=True)
 # Transform source geometry once; temporary tables disappear on disconnect.
+# [NAUKA] Iterujemy według ustalonego priorytetu grup; nazwa, współczynnik i lista tabel pochodzą z groups.
 for name,val,tables in groups:
     query=' UNION ALL '.join(f'SELECT ST_Transform(ST_MakeValid(geom),2180) geom FROM bdot.{t}' for t in tables)
     cur.execute(f'CREATE TEMP TABLE src_{name} AS {query}; CREATE INDEX ON src_{name} USING gist(geom); ANALYZE src_{name}')
 sql_log=[]
+# [NAUKA] Ten sam algorytm jest wykonywany oddzielnie dla trzech rozdzielczości H3.
 for res,expected in [(7,302),(8,1885),(9,12460)]:
     print(f'Obliczam R{res}',flush=True)
     cur.execute(f'SELECT count(*) FROM grid.agg_h3_r{res}'); assert cur.fetchone()[0]==expected
@@ -85,6 +95,7 @@ for res,expected in [(7,302),(8,1885),(9,12460)]:
         ST_Area(ST_Transform(geom,2180)) area_m2,
         ST_GeomFromText('POLYGON EMPTY',2180) used, 0.0::double precision score
         FROM grid.agg_h3_r{res}; CREATE INDEX ON cells USING gist(g)''')
+    # [NAUKA] Iterujemy według ustalonego priorytetu grup; nazwa, współczynnik i lista tabel pochodzą z groups.
     for name,val,tables in groups:
         cur.execute(f'ALTER TABLE cells ADD COLUMN fraction_{name} double precision NOT NULL DEFAULT 0')
         cur.execute(f'''WITH clips AS (
@@ -108,6 +119,7 @@ for res,expected in [(7,302),(8,1885),(9,12460)]:
        'screening_v2_unvalidated'::text AS model_status
        FROM grid.agg_h3_r{res} a JOIN cells c USING(h3_id)'''
     # Intentionally fail rather than overwrite an existing v2 run.
+    # [NAUKA] Wykonujemy zbudowany SQL tworzący tabelę v2; brak DROP chroni przed prostym nadpisaniem istniejącej tabeli.
     cur.execute(query); sql_log.append(query+';')
     cur.execute(f'''ALTER TABLE grid.iop_v2_r{res} ADD PRIMARY KEY(h3_id);
       ALTER TABLE grid.iop_v2_r{res} ADD CHECK(iop BETWEEN -1.00000001 AND 1.00000001 AND area_m2>0);
@@ -115,6 +127,7 @@ for res,expected in [(7,302),(8,1885),(9,12460)]:
     cur.execute(f'SELECT count(*),count(*) FILTER(WHERE iop IS NULL),min(iop),max(iop) FROM grid.iop_v2_r{res}')
     result=cur.fetchone(); assert result[0]==expected and result[1]==0; print(result,flush=True)
     cur.execute('DROP TABLE cells')
+# [NAUKA] Sprawdzamy zachowanie v1; assert nie działa przy uruchomieniu Python z opcją -O.
 assert fingerprints()==before
 queries=[]
 for r in (7,8,9):
@@ -137,7 +150,9 @@ for r in (7,8,9):
 export('KONTROLA_ZASIEGU.csv',' UNION ALL '.join(coverage))
 cur.execute(' UNION ALL '.join(coverage)); assert all(v<1 for r,v in cur.fetchall())
 (OUT/'KONTROLA_SQL.sql').write_text(comparison+';\n'+' UNION ALL '.join(coverage)+';',encoding='utf-8')
+# [NAUKA] Zatwierdzenie dotychczasowych zmian transakcji w bazie.
 conn.commit()
 (OUT/'v1_after.json').write_text(json.dumps(fingerprints()),encoding='utf-8')
+# [NAUKA] Zwolnienie połączenia z bazą. Niezatwierdzona transakcja nie zostaje utrwalona.
 conn.close()
 print('COMMIT OK: tylko grid.iop_v2_r7/r8/r9; v1 bez zmian.',flush=True)

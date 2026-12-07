@@ -1,3 +1,4 @@
+# [NAUKA] Wariant środowiska Python dla uruchomienia przez zdalny Compose/runner.
 FROM debian:bookworm-slim
 
 RUN apt-get update \

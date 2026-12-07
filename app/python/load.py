@@ -21,6 +21,8 @@ for key, value in defaults.items():
     environment.setdefault(key, value)
 
 
+# [NAUKA] Otwiera połączenie z PostgreSQL według ustawień przekazanych w kodzie lub środowisku.
+# Ważne wywołania w tym bloku: psycopg2.connect.
 def connect():
     return psycopg2.connect(
         host=environment["PGHOST"],
@@ -31,6 +33,9 @@ def connect():
     )
 
 
+# [NAUKA] Uruchamia ogr2ogr: importuje plik do tabeli PostGIS i przelicza geometrię do target_crs. Opcja -overwrite zastępuje wskazaną tabelę.
+# Wejście: path, table, target_crs.
+# Ważne wywołania w tym bloku: subprocess.run, print, str.
 def import_layer(path, table, target_crs):
     subprocess.run(
         [
@@ -49,11 +54,15 @@ def import_layer(path, table, target_crs):
     print(f"Zapisano: {table} ({target_crs})", flush=True)
 
 
+# [NAUKA] Generuje H3, importuje granicę i siatki do PostGIS, tworzy indeksy i sprawdza liczby rekordów.
+# Ważne wywołania w tym bloku: generate_grids, import_layer, print, connect, connection.cursor.
 def main():
     # H3 jest generowane w GeoJSON WGS84; zapis geometrii w bazie jest 3857.
     generate_grids()
 
+    # [NAUKA] Kontekst połączenia psycopg2 zarządza transakcją; sam ten zapis nie oznacza zamknięcia połączenia.
     with connect() as connection:
+        # [NAUKA] Kursor służy do wykonania SQL; zostanie zamknięty po wyjściu z bloku.
         with connection.cursor() as cursor:
             cursor.execute("CREATE SCHEMA IF NOT EXISTS grid")
 
@@ -64,7 +73,9 @@ def main():
         path = OUTPUT / f"{name}.geojson"
         import_layer(path, f"grid.{name}", "EPSG:3857")
 
+        # [NAUKA] Kontekst połączenia psycopg2 zarządza transakcją; sam ten zapis nie oznacza zamknięcia połączenia.
         with connect() as connection:
+            # [NAUKA] Kursor służy do wykonania SQL; zostanie zamknięty po wyjściu z bloku.
             with connection.cursor() as cursor:
                 cursor.execute(
                     sql.SQL("CREATE UNIQUE INDEX {} ON grid.{} (h3_id)").format(
@@ -88,5 +99,6 @@ def main():
     print("Gotowe: granica i trzy siatki zapisane w EPSG:3857.", flush=True)
 
 
+# [NAUKA] Kod uruchomi się tutaj tylko przy bezpośrednim wykonaniu pliku, nie przy jego zwykłym imporcie.
 if __name__ == "__main__":
     main()
