@@ -153,3 +153,145 @@ porównanie AST sprawdza niezmienność instrukcji Python, nie poprawność mode
 Czy wszystkie pliki są na GitHubie? -> Nie: sprawdź git status. Lokalny katalog
 może zawierać nowsze, nieśledzone pliki Tkinter. Otwarcie w PyCharmie ich nie publikuje.
 """
+# Wiersz 1 bloku — Tekst dokumentacji.
+# Wiersz 2 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 3 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 4 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 5 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 6 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 7 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 8 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 9 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 10 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 11 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 12 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 13 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 14 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 15 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 16 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 17 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 18 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 19 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 20 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 21 bloku — Przekazuje dodatkowe ustawienia do rozpoczętej instrukcji, m.in. generate_grid wybiera komórki H3 przecin.
+# Wiersz 22 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 23 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 24 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 25 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 26 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 27 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 28 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 29 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 30 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 31 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 32 bloku — Przelicza współrzędne do wskazanego układu.
+# Wiersz 33 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 34 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 35 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 36 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 37 bloku — Przekazuje dodatkowe ustawienia do rozpoczętej instrukcji, m.in. check.
+# Wiersz 38 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 39 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 40 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 41 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 42 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 43 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 44 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 45 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 46 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 47 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 48 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 49 bloku — Pozostawia wspólną część obu geometrii.
+# Wiersz 50 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 51 bloku — Sprawdza, czy geometrie mają wspólne punkty.
+# Wiersz 52 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 53 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 54 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 55 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 56 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 57 bloku — Przekazuje dodatkowe ustawienia do rozpoczętej instrukcji, m.in. x_j .
+# Wiersz 58 bloku — Przekazuje dodatkowe ustawienia do rozpoczętej instrukcji, m.in. w_j .
+# Wiersz 59 bloku — Przekazuje dodatkowe ustawienia do rozpoczętej instrukcji, m.in. iop_raw .
+# Wiersz 60 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 61 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 62 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 63 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 64 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 65 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 66 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 67 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 68 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 69 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 70 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 71 bloku — Scala fragmenty w jedną geometrię, eliminując nakładanie powierzchni.
+# Wiersz 72 bloku — Odejmuje teren przypisany już wcześniejszym grupom, aby nie policzyć go ponownie.
+# Wiersz 73 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 74 bloku — Przekazuje dodatkowe ustawienia do rozpoczętej instrukcji, m.in. fraction .
+# Wiersz 75 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 76 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 77 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 78 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 79 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 80 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 81 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 82 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 83 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 84 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 85 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 86 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 87 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 88 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 89 bloku — Bierze pierwszą wartość różną od NULL.
+# Wiersz 90 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 91 bloku — Grupuje wiersze przed obliczeniem wartości zbiorczych.
+# Wiersz 92 bloku — Przekazuje dodatkowe ustawienia do rozpoczętej instrukcji, m.in. COMMIT utrwala transakcję; ROLLBACK ją c.
+# Wiersz 93 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 94 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 95 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 96 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 97 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 98 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 99 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 100 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 101 bloku — Przekazuje dodatkowe ustawienia do rozpoczętej instrukcji, m.in. command.
+# Wiersz 102 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 103 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 104 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 105 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 106 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 107 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 108 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 109 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 110 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 111 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 112 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 113 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 114 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 115 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 116 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 117 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 118 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 119 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 120 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 121 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 122 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 123 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 124 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 125 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 126 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 127 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 128 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 129 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 130 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 131 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 132 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 133 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 134 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 135 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 136 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 137 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 138 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 139 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 140 bloku — Kolejna część danych lub definicji używanej w moduł.
+# Wiersz 141 bloku — Dalsza część wyrażenia lub tekstu w moduł.
+# Wiersz 142 bloku — Dalsza część wyrażenia lub tekstu w moduł.
